@@ -1,0 +1,17 @@
+{% if not block.isPrinting %}
+{% if not block.htmlMail or not block.loadExternal and block.containsExternalReferences %}
+{% if not block.htmlMail %}
+<div class="inlineMessageWarning">
+    afasdfsaffasdaffsaff
+</div>
+{% elif not block.loadExternal and block.containsExternalReferences %}
+<div class="inlineMessageError">
+    adsfasdfasdfasfdasf
+    {% i18n_var "<b>Note:</b> This HTML message may contain external references to images etc. For security/privacy reasons external references are not loaded. If you trust the sender of this message then you can load the external references for this message <a href='kmail:loadExternal'>by clicking here</a>." as msg %}
+    {{ msg|safe }}
+</div>
+{% endif %}
+<br />
+<br />
+{% endif %}
+{% endif %}

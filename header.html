@@ -29,7 +29,7 @@
 			</div>
 			<div class="d-flex flex-column flex-grow-1">
 				<div class="d-flex flex-column p-4">
-					<table class="k-table k-info-container">
+					<table class="k-table k-info-container k-btn">
 						<tr>
 							<td class="k-muted label">{{ header.fromi18n }}</td>
 							<td  class="text-wrap text-break">{{ header.from.fullAddress|safe }}</td>
@@ -67,8 +67,10 @@
 			</div>
 		</div>
 		{% endif %}
+		<div class="d-felx flex-row -mt-2 p-2 k-info-messages">
+			{{ header.spamHtml }}
+		</div>
 	</div>
-
 
 
 	<div id="kmailContent" class="flex-grow-1">

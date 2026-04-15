@@ -156,7 +156,6 @@
     color: color-mix(in oklab, var(-kcolorscheme-text), black 5%);
 }
 
-
 .text-truncate {
     overflow: hidden;
     text-overflow: ellipsis;
