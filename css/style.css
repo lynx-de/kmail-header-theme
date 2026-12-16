@@ -128,7 +128,19 @@ a {
 #k-main {
     width: 100%;
     height: 100%;
+    opacity: 0;
+    animation: fadeIn 0.5s ease-in-out 0.1s forwards;
 }
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+
 
 body > div:first-child:not(#k-main) {
     padding: 1rem;
@@ -324,3 +336,6 @@ table.signErr {
 }
 
 
+.invisible {
+    background: red !important;
+}
