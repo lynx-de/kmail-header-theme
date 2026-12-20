@@ -27,11 +27,23 @@ a {
 
 .style-subject {
     font-weight: bold;
-    font-size: 1.5rem;
 }
 
 .k-mail-header {
     position: relative;
+}
+
+/* Mail content shares this document. "medium" follows the viewer's default font size (not the mail's html/body rules); em lengths scale from it. */
+.k-mail-header {
+    font-size: medium !important;
+}
+
+.k-mail-header * {
+    font-size: inherit !important;
+}
+
+.k-mail-header .style-subject {
+    font-size: 1.5em !important;
 }
 
 /*.k-mail-header a {*/
@@ -40,10 +52,10 @@ a {
 /*    font-weight: bold;*/
 /*    color: var(--kcolorscheme-highlight-text) !important;*/
 /*    !*color: var(--kcolorscheme-text) !important;*!*/
-/*    padding: 0.25rem 0.5rem;*/
+/*    padding: 0.25em 0.5em;*/
 /*    border-radius: 2px;*/
-/*    margin-right: 0.25rem;*/
-/*    margin-bottom: 0.25rem;*/
+/*    margin-right: 0.25em;*/
+/*    margin-bottom: 0.25em;*/
 /*    !*background: var(--kcolorscheme-text-disabled);*!*/
 /*    background: var(--kcolorscheme-gray-light);*/
 /*    !*border: 1px solid color-mix(in oklab, var(--kcolorscheme-text-link), white 30%);*!*/
@@ -62,7 +74,7 @@ a {
     bottom: 0;
     background-repeat: no-repeat;
     background-size: contain;
-    background-position: 4rem center;
+    background-position: 4em center;
     opacity: 0.6
 }
 
@@ -73,10 +85,10 @@ a {
     /*border: 1px solid var(--kcolorscheme-text-disabled);*/
     color: var(--kcolorscheme-highlight-text) !important;
     background: var(--kcolorscheme-gray-light);
-    padding: 0.25rem 0.5rem;
+    padding: 0.25em 0.5em;
     border-radius: 2px;
-    margin-right: 0.25rem;
-    margin-bottom: 0.25rem;
+    margin-right: 0.25em;
+    margin-bottom: 0.25em;
 }
 .k-btn a:hover {
     background: var(--kcolorscheme-highlight);
@@ -88,18 +100,18 @@ a {
 }
 
 .photo-wrapper {
-    width: 5rem;
-    height: 5rem;
+    width: 5em;
+    height: 5em;
     overflow: hidden;
     background-color: var(--kcolorscheme-background);
-    border-radius: 3rem;
-    padding: 1rem;
+    border-radius: 3em;
+    padding: 1em;
     border: 3px solid var(--kcolorscheme-text-disabled);
 }
 
 .photo-wrapper .contact-photo {
-    min-width: 5rem;
-    min-height: 5rem;
+    min-width: 5em;
+    min-height: 5em;
 }
 
 .k-table {
@@ -110,14 +122,15 @@ a {
 }
 
 .k-info-container .label{
-    width: 3rem;
-    padding: 0.25rem;
+    width: 3em;
+    padding: 0.25em;
     text-align: right;
-    margin-right: 0.2rem;
+    margin-right: 0.2em;
 }
 
 .k-info-container .info_date {
     text-align: right;
+    vertical-align: top;
 }
 
 .info-details a {
@@ -143,26 +156,26 @@ a {
 
 
 body > div:first-child:not(#k-main) {
-    padding: 1rem;
-    padding-left: 4rem;
-    margin: 0.5rem;
+    padding: 1em;
+    padding-left: 4em;
+    margin: 0.5em;
     font-weight: bold;
     position:relative;
 }
 body > div:first-child:not(#k-main):before {
     position: absolute;
-    left: 1rem;;
-    top: calc(50% - 1rem);
+    left: 1em;;
+    top: calc(50% - 1em);
     content: '\f071';
     font-family: var(--fa-family-classic);
-    font-size: 2rem;
+    font-size: 2em;
 }
 
 #kmailContent {
     width: 100%;
-    padding-right: 1rem;
-    padding-left: 1rem;
-    padding-top: 1rem;
+    padding-right: 1em;
+    padding-left: 1em;
+    padding-top: 1em;
     overflow: auto;
     /*scrollbar-color: var(--kcolorscheme-text-disabled) transparent;*/
 }
@@ -183,7 +196,7 @@ body > div:first-child:not(#k-main):before {
 #kmailContent div.inlineMessageInformation,
 #kmailContent div.inlineMessageWarning,
 #kmailContent div.inlineMessageError {
-    margin: 0 1rem 0 0  !important;
+    margin: 0 1em 0 0  !important;
 }
 
 
@@ -236,73 +249,73 @@ table.signErr {
 #kmailContent table.signOkKeyOk tr.signOkKeyOkH > td {
     background: var(--kcolorscheme-positive-background) !important;
     color: var(--kcolorscheme-positive-text) !important;
-    padding: 1rem;
+    padding: 1em;
 }
 #kmailContent table.signOkKeyOk tr.signOkKeyOkH:first-child  > td {
     position:relative;
-    padding-left: 4rem;
+    padding-left: 4em;
  
 }
 
 #kmailContent table.signOkKeyOk tr.signOkKeyOkH:first-child > td:before {
     position: absolute;
-    left: 1rem;;
-    top: calc(50% - 1rem);
+    left: 1em;;
+    top: calc(50% - 1em);
     content: '\f4fc';
     font-family: var(--fa-family-classic);
-    font-size: 2rem;
+    font-size: 2em;
 }
 
 #kmailContent table.signOkKeyOk tr.signOkKeyOkB > td {
-    padding: 1rem 1rem 1rem 1rem;
+    padding: 1em 1em 1em 1em;
 }
 
 
 #kmailContent table.signErr tr.signErrH > td  {
     background: var(--kcolorscheme-negative-background) !important;
     color: var(--kcolorscheme-negative-text) !important;
-    padding: 1rem;
+    padding: 1em;
 }
 
 #kmailContent table.signErr tr.signErrH:first-child  > td {
     position:relative;
-    padding-left: 4rem;
+    padding-left: 4em;
  
 }
 
 #kmailContent table.signErr tr.signErrH:first-child > td:before {
     position: absolute;
-    left: 1rem;;
-    top: calc(50% - 1rem);
+    left: 1em;;
+    top: calc(50% - 1em);
     content: '\f235';
     font-family: var(--fa-family-classic);
-    font-size: 2rem;
+    font-size: 2em;
 }
 
 
 #kmailContent table.signErr tr.signErrB > td {
-    padding: 1rem 1rem 1rem 1rem;
+    padding: 1em 1em 1em 1em;
 }
 
 
 #kmailContent table.encr tr.encrH > td {
     background: var(--kcolorscheme-positive-background) !important;
     color: var(--kcolorscheme-positive-text) !important;
-    padding: 1rem;
+    padding: 1em;
 }
 
 #kmailContent table.encr tr.encrH:first-child  > td {
-    padding-left: 4rem;
+    padding-left: 4em;
     position:relative;
 }
 
 #kmailContent table.encr tr.encrH:first-child > td:before {
     position: absolute;
-    left: 1rem;;
-    top: calc(50% - 1rem);
+    left: 1em;;
+    top: calc(50% - 1em);
     content: '\f09c';
     font-family: var(--fa-family-classic);
-    font-size: 2rem;
+    font-size: 2em;
 }
 
 #kmailContent table.encr tr.encrH > td ul {
@@ -310,8 +323,8 @@ table.signErr {
 }
 
 #kmailContent table.encr tr.encrB > td {
-    padding-top: 1rem;
-    padding-bottom: 1rem;
+    padding-top: 1em;
+    padding-bottom: 1em;
     padding-left: 0;
     margin:0;
     border: 0;
