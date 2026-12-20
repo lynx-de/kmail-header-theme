@@ -12,7 +12,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: git archive --prefix=modern-mail-header/ -o "modern-mail-header-$GITHUB_REF_NAME.tar.gz" HEAD
-      - run: gh release create "$GITHUB_REF_NAME" "modern-mail-header-$GITHUB_REF_NAME.tar.gz" --verify-tag --generate-notes
+      - run: git archive --prefix=modern-mail-header/ -o modern-mail-header.tar.gz HEAD
+      # release notes = body of the annotated tag message (everything after the subject line)
+      - run: |
+          git fetch --force origin "+refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
+          git tag -l --format='%(contents:body)' "$GITHUB_REF_NAME" > notes.md
+      - run: gh release create "$GITHUB_REF_NAME" modern-mail-header.tar.gz --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md
         env:
           GH_TOKEN: ${{ github.token }}
