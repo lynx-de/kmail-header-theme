@@ -5,4 +5,4 @@ Description=A Modern E-Mail Header theme for Kmail
 FileName=header.html
 DisplayExtraVariables=Authentication-Results,X-Spam-Flag,X-Virus-Status,X-Virus-Scanned
 Name=Modern Mail Header
-ThemeVersion=1.1.2
+ThemeVersion=1.2
