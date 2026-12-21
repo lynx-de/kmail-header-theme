@@ -25,10 +25,6 @@ a {
 }
 
 
-.subject {
-    font-weight: bold;
-}
-
 .k-mail-header {
     position: relative;
 }
@@ -42,10 +38,11 @@ a {
 .k-mail-header * {
     font-size: inherit !important;
     line-height: inherit !important;
-    font-family: "Sans Serif" ! important
+    font-family: "Sans Serif", sans-serif !important
 }
 
 .k-mail-header .subject {
+    font-weight: bold;
     font-size: 1.5em !important;
     background: transparent !important;
     color: var(--kcolorscheme-text) !important;
@@ -109,13 +106,13 @@ a {
     margin: 0.25em 0.25em 0 0 !important;
 }
 
-.k-auth-pass {
+.k-mail-header .k-auth-pass {
     background: var(--kcolorscheme-positive-background);
     color: var(--kcolorscheme-positive-text);
     border:1px solid var(--kcolorscheme-positive-text) !important;
 }
 
-.k-auth-fail {
+.k-mail-header .k-auth-fail {
     background: var(--kcolorscheme-negative-background);
     color: var(--kcolorscheme-negative-text);
     border:1px solid var(--kcolorscheme-negative-text) !important;
@@ -361,6 +358,8 @@ table.signErr {
 
 #kmailContent {
     position: relative;
+    /* keeps "position: fixed" elements in the mail from covering the header; mail CSS can still override this */
+    contain: paint !important;
     anchor-name: --k-test;
 }
 
@@ -371,23 +370,23 @@ table.signErr {
     color: var(--kcolorscheme-negative-text) !important;
 }
 
-.icon:before {
+.k-mail-header .icon:before {
     content: '\f071';
     font-family: var(--fa-family-classic);
 }
-.icon-passed:before {
+.k-mail-header .icon-passed:before {
     content: '\f058' !important;
 }
-.icon-failed:before {
+.k-mail-header .icon-failed:before {
     content: '\f057' !important;
 }
-.icon-unknown:before {
+.k-mail-header .icon-unknown:before {
     content: '\f059' !important;
 }
-.icon-warning:before {
+.k-mail-header .icon-warning:before {
     content: '\f071' !important;
 }
-.k-spam {
+.k-mail-header .k-spam {
     text-decoration: none !important;
     font-weight: bold !important;
     display: inline-block !important;
@@ -399,7 +398,7 @@ table.signErr {
     border:1px solid var(--kcolorscheme-negative-text) !important;
 }
 
-.k-virus {
+.k-mail-header .k-virus {
     text-decoration: none !important;
     font-weight: bold !important;
     display: inline-block !important;
@@ -408,13 +407,13 @@ table.signErr {
     margin: 0.25em 0.25em 0 0 !important;
 }
 
-.k-virus.k-virus-passed {
+.k-mail-header .k-virus.k-virus-passed {
     background: var(--kcolorscheme-positive-background) !important;
     color: var(--kcolorscheme-positive-text) !important;
     border:1px solid var(--kcolorscheme-positive-text) !important;
 }
 
-.k-virus.k-virus-failed {
+.k-mail-header .k-virus.k-virus-failed {
     background: var(--kcolorscheme-negative-background) !important;
     color: var(--kcolorscheme-negative-text) !important;
     border:1px solid var(--kcolorscheme-negative-text) !important;

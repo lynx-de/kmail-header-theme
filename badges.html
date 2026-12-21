@@ -1,0 +1,39 @@
+<div class="d-flex flex-row mt-2 pl-2 k-auth" title="{{ header.AuthenticationResults }}">
+{% if header.AuthenticationResults %}
+	{% if " spf=fail" in header.AuthenticationResults %}
+	<span class="k-auth-fail">SPF: <span class="icon icon-failed" role="img" aria-label="{{ failed }}"></span></span>
+	{% elif " spf=softfail" in header.AuthenticationResults %}
+	<span class="k-auth-fail">SPF: <span class="icon icon-failed" role="img" aria-label="{{ failed }}"></span></span>
+	{% elif " spf=pass" in header.AuthenticationResults %}
+	<span class="k-auth-pass">SPF: <span class="icon icon-passed" role="img" aria-label="{{ passed }}"></span></span>
+	{% elif " spf=" in header.AuthenticationResults %}
+	<span class="k-muted">SPF: <span class="icon icon-unknown" role="img" aria-label="{{ unknown }}"></span></span>
+	{% endif %}
+	{% if " dkim=fail" in header.AuthenticationResults %}
+	<span class="k-auth-fail">DKIM: <span class="icon icon-failed" role="img" aria-label="{{ failed }}"></span></span>
+	{% elif " dkim=pass" in header.AuthenticationResults %}
+	<span class="k-auth-pass">DKIM: <span class="icon icon-passed" role="img" aria-label="{{ passed }}"></span></span>
+	{% elif " dkim=" in header.AuthenticationResults %}
+	<span class="k-muted">DKIM: <span class="icon icon-unknown" role="img" aria-label="{{ unknown }}"></span></span>
+	{% endif %}
+	{% if " dmarc=fail" in header.AuthenticationResults %}
+	<span class="k-auth-fail">DMARC: <span class="icon icon-failed" role="img" aria-label="{{ failed }}"></span></span>
+	{% elif " dmarc=pass" in header.AuthenticationResults %}
+	<span class="k-auth-pass">DMARC: <span class="icon icon-passed" role="img" aria-label="{{ passed }}"></span></span>
+	{% elif " dmarc=" in header.AuthenticationResults %}
+	<span class="k-muted">DMARC: <span class="icon icon-unknown" role="img" aria-label="{{ unknown }}"></span></span>
+	{% endif %}
+{% endif %}
+{% if header.XSpamFlag %}
+	{% if "YES" in header.XSpamFlag or "Yes" in header.XSpamFlag or "yes" in header.XSpamFlag %}
+		<div class="ml-2 k-spam"><span class="icon icon-warning" aria-hidden="true"> </span>SPAM</div>
+	{% endif %}
+{% endif %}
+{% if "Infected" in header.XVirusStatus or "infected" in header.XVirusStatus or "nclean" in header.XVirusStatus or "Yes" in header.XVirusStatus %}
+	<div class="ml-2 k-virus k-virus-failed">{{ virusscan }} <span class="icon icon-warning" role="img" aria-label="{{ infected }}"></span></div>
+{% elif "Clean" in header.XVirusStatus or "clean" in header.XVirusStatus %}
+	<div class="ml-2 k-virus k-virus-passed">{{ virusscan }} <span class="icon icon-passed" role="img" aria-label="{{ passed }}"></span></div>
+{% else %}
+	<div class="ml-2 k-virus k-muted">{{ virusscan }} <span class="icon icon-unknown" role="img" aria-label="{{ unknown }}"></span></div>
+{% endif %}
+</div>

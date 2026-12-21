@@ -1,0 +1,7 @@
+{% with "fehlgeschlagen" as failed %}
+{% with "bestanden" as passed %}
+{% with "unbekannt" as unknown %}
+{% with "infiziert" as infected %}
+{% with "Virenscan" as virusscan %}
+{% include "badges.html" %}
+{% endwith %}{% endwith %}{% endwith %}{% endwith %}{% endwith %}
