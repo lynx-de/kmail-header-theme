@@ -98,12 +98,10 @@
 				<div class="ml-2 k-spam"><span class="icon icon-warning"> </span>SPAM</div>
 			{% endif %}
 		{% endif %}
-		{% if header.XVirusScanned or header.XVirusStatus %}
-			{% if "Clear" in header.XVirusScanned or "clear" in header.XVirusScanned or "clean" in header.XVirusStatus or "Clean" in header.XVirusStatus %}
-				<div class="ml-2 k-virus k-virus-passed">Virusscan <span class="icon icon-passed"></span></div>
-			{% else %}
-				<div class="ml-2 k-virus k-virus-failed">Virusscan <span class="icon icon-warning"></span></div>
-			{% endif %}
+		{% if "Infected" in header.XVirusStatus or "infected" in header.XVirusStatus or "nclean" in header.XVirusStatus or "Yes" in header.XVirusStatus %}
+			<div class="ml-2 k-virus k-virus-failed">Virusscan <span class="icon icon-warning"></span></div>
+		{% elif "Clean" in header.XVirusStatus or "clean" in header.XVirusStatus %}
+			<div class="ml-2 k-virus k-virus-passed">Virusscan <span class="icon icon-passed"></span></div>
 		{% else %}
 			<div class="ml-2 k-virus k-muted">Virusscan <span class="icon icon-unknown"></span></div>
 		{% endif %}
