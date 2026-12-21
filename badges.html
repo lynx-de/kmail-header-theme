@@ -29,9 +29,9 @@
 		<div class="ml-2 k-spam"><span class="icon icon-warning" aria-hidden="true"> </span>SPAM</div>
 	{% endif %}
 {% endif %}
-{% if "Infected" in header.XVirusStatus or "infected" in header.XVirusStatus or "nclean" in header.XVirusStatus or "Yes" in header.XVirusStatus %}
+{% if "Infected" in header.XVirusStatus or "infected" in header.XVirusStatus or "nclean" in header.XVirusStatus or "Yes" in header.XVirusStatus or "Infected" in header.XVirusScanned or "infected" in header.XVirusScanned %}
 	<div class="ml-2 k-virus k-virus-failed">{{ virusscan }} <span class="icon icon-warning" role="img" aria-label="{{ infected }}"></span></div>
-{% elif "Clean" in header.XVirusStatus or "clean" in header.XVirusStatus %}
+{% elif "Clean" in header.XVirusStatus or "clean" in header.XVirusStatus or "Clear (" in header.XVirusScanned %}
 	<div class="ml-2 k-virus k-virus-passed">{{ virusscan }} <span class="icon icon-passed" role="img" aria-label="{{ passed }}"></span></div>
 {% else %}
 	<div class="ml-2 k-virus k-muted">{{ virusscan }} <span class="icon icon-unknown" role="img" aria-label="{{ unknown }}"></span></div>
