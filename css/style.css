@@ -36,10 +36,12 @@ a {
 /* Mail content shares this document. "medium" follows the viewer's default font size (not the mail's html/body rules); em lengths scale from it. */
 .k-mail-header {
     font-size: medium !important;
+    line-height: 1.5em !important;
 }
 
 .k-mail-header * {
     font-size: inherit !important;
+    line-height: inherit !important;
 }
 
 .k-mail-header .style-subject {
@@ -79,9 +81,9 @@ a {
 }
 
 .k-btn a {
-    text-decoration: none;
-    font-weight: bold;
-    display: inline-block;
+    text-decoration: none !important;
+    font-weight: bold !important;
+    display: inline-block !important;
     /*border: 1px solid var(--kcolorscheme-text-disabled);*/
     color: var(--kcolorscheme-highlight-text) !important;
     background: var(--kcolorscheme-gray-light);
@@ -93,6 +95,27 @@ a {
 .k-btn a:hover {
     background: var(--kcolorscheme-highlight);
     color: var(--kcolorscheme-highlight-text) !important;
+}
+
+.k-auth > span {
+    text-decoration: none !important;
+    font-weight: bold !important;
+    display: inline-block !important;
+    padding: 0.25em 0.5em !important;
+    border-radius: 2px !important;
+    margin: 0.25em 0.25em 0 0 !important;
+}
+
+.k-auth-pass {
+    background: var(--kcolorscheme-positive-background);
+    color: var(--kcolorscheme-positive-text);
+    border:1px solid var(--kcolorscheme-positive-text) !important;
+}
+
+.k-auth-fail {
+    background: var(--kcolorscheme-negative-background);
+    color: var(--kcolorscheme-negative-text);
+    border:1px solid var(--kcolorscheme-negative-text) !important;
 }
 
 .k-muted {
@@ -338,9 +361,6 @@ table.signErr {
     anchor-name: --k-test;
 }
 
-/*::part(k-info-messages) {*/
-/*    anchor-name: --k-info-messages;*/
-/*}*/
 #kmailContent .inlineMessageError {
     border: none;
     box-shadow: none;
@@ -348,9 +368,51 @@ table.signErr {
     color: var(--kcolorscheme-negative-text) !important;
 }
 
-
-/* debugging
-.invisible {
-    background: red !important;
+.icon:before {
+    content: '\f071';
+    font-family: var(--fa-family-classic);
 }
-*/
+.icon-passed:before {
+    content: '\f058' !important;
+}
+.icon-failed:before {
+    content: '\f057' !important;
+}
+.icon-unknown:before {
+    content: '\f059' !important;
+}
+.icon-warning:before {
+    content: '\f071' !important;
+}
+.k-spam {
+    text-decoration: none !important;
+    font-weight: bold !important;
+    display: inline-block !important;
+    padding: 0.25em 0.5em !important;
+    border-radius: 2px !important;
+    margin: 0.25em 0.25em 0 0 !important;
+    background: var(--kcolorscheme-negative-background) !important;
+    color: var(--kcolorscheme-negative-text) !important;
+    border:1px solid var(--kcolorscheme-negative-text) !important;
+}
+
+.k-virus {
+    text-decoration: none !important;
+    font-weight: bold !important;
+    display: inline-block !important;
+    padding: 0.25em 0.5em !important;
+    border-radius: 2px !important;
+    margin: 0.25em 0.25em 0 0 !important;
+}
+
+.k-virus.k-virus-passed {
+    background: var(--kcolorscheme-positive-background) !important;
+    color: var(--kcolorscheme-positive-text) !important;
+    border:1px solid var(--kcolorscheme-positive-text) !important;
+}
+
+.k-virus.k-virus-failed {
+    background: var(--kcolorscheme-negative-background) !important;
+    color: var(--kcolorscheme-negative-text) !important;
+    border:1px solid var(--kcolorscheme-negative-text) !important;
+}

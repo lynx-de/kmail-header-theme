@@ -3,5 +3,6 @@ Author=Stefan Weinmann
 AuthorEmail=stefan.weinmann@w-project.de
 Description=A Modern E-Mail Header theme for Kmail
 FileName=header.html
+DisplayExtraVariables=Authentication-Results,X-Spam-Flag,X-Spam-Score,X-Virus-Scanned,X-Virus-Status
 Name=Modern Mail Header
 ThemeVersion=1.1.2
