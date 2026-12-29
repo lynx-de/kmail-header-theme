@@ -6,3 +6,5 @@
 15. `htmlmessagepart.html`: wird laut DOM von KMail offenbar nicht verwendet (die angezeigte Hinweisbox hat ein Icon-`div`, das in der Datei fehlt); in KMail prüfen und ggf. entfernen.
 16. `style.css`: `.k-auth-pass`, `.k-auth-fail`, auskommentierte `.k-spam`/`.k-virus`/`.k-auth > span`-Regeln werden nicht mehr verwendet; entfernen.
 17. `badges.html`: Header ohne Leerzeichen nach `;` (Microsoft: `header.d=contoso.com;dmarc=pass`) werden durch `cut:";"` verklebt; DKIM und DMARC zeigen dann keine Domain, SPF den verklebten Text.
+18. `badges.html`: `X-Virus-Flag: no` und `X-GMX-Antivirus: 0 (no virus found)` werden nicht ausgewertet; im lokalen Mailbestand haben rund 220 Mails nur `X-Virus-Flag` und zeigen daher „unbekannt“. Klären, welcher Server die Header setzt, dann ggf. auswerten.
+19. `badges.html`: Bei mehreren `X-Virus-Scanned`-Headern liefert KMail offenbar nur den ersten; steht dort ein Gateway (z. B. `by bsmtpd at …`), geht das ClamAV-Ergebnis des zweiten verloren.

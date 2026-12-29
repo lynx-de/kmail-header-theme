@@ -31,10 +31,10 @@
 	{% endif %}
 {% endif %}
 {% if "Infected" in header.XVirusStatus or "infected" in header.XVirusStatus or "nclean" in header.XVirusStatus or "Yes" in header.XVirusStatus or "Infected" in header.XVirusScanned or "infected" in header.XVirusScanned %}
-	<div class="k-badge ml-2 k-badge-negative">{{ virusscan }} <span class="icon icon-warning" role="img" aria-label="{{ infected }}"></span></div>
+	<span class="k-badge k-badge-split ml-2 k-badge-negative"><span class="k-badge-label"><span class="icon icon-warning" aria-hidden="true"></span> {{ virusscan }}</span><span class="k-badge-value">{{ infected }}</span></span>
 {% elif "Clean" in header.XVirusStatus or "clean" in header.XVirusStatus or "Clear (" in header.XVirusScanned %}
-	<div class="k-badge ml-2 k-badge-positive">{{ virusscan }} <span class="icon icon-passed" role="img" aria-label="{{ passed }}"></span></div>
+	{% with "k-badge-positive" as badge %}{% with "icon-passed" as icon %}{% with passed as status %}{% include "virus.html" %}{% endwith %}{% endwith %}{% endwith %}
 {% else %}
-	<div class="k-badge ml-2 k-virus k-muted">{{ virusscan }} <span class="icon icon-unknown" role="img" aria-label="{{ unknown }}"></span></div>
+	{% with "k-badge-muted" as badge %}{% with "icon-unknown" as icon %}{% with unknown as status %}{% include "virus.html" %}{% endwith %}{% endwith %}{% endwith %}
 {% endif %}
 </div>

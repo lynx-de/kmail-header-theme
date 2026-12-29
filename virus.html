@@ -1,0 +1,2 @@
+{# No template filter can cut the scanner out of X-Virus-Scanned, so known names are matched; otherwise the status is shown. #}
+<span class="k-badge k-badge-split ml-2 {{ badge }}"><span class="k-badge-label"><span class="icon {{ icon }}" role="img" aria-label="{{ status }}"></span> {{ virusscan }}</span><span class="k-badge-value">{% if "ClamAV" in header.XVirusScanned or "clamav" in header.XVirusScanned %}ClamAV{% elif "Sophos" in header.XVirusScanned %}Sophos{% elif "amavis" in header.XVirusScanned %}amavisd-new{% else %}{{ status }}{% endif %}</span></span>
