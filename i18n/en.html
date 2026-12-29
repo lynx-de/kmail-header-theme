@@ -1,7 +1,11 @@
 {% with "failed" as failed %}
 {% with "passed" as passed %}
 {% with "unknown" as unknown %}
+{% with "skipped" as skipped %}
 {% with "infected" as infected %}
 {% with "Virus scan" as virusscan %}
+{% with "signed by" as signedby %}
 {% include "badges.html" %}
+{% endwith %}
+{% endwith %}
 {% endwith %}{% endwith %}{% endwith %}{% endwith %}{% endwith %}

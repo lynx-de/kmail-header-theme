@@ -97,14 +97,122 @@ a {
     color: var(--kcolorscheme-highlight-text) !important;
 }
 
-.k-auth > span {
+.k-badge {
     text-decoration: none !important;
     font-weight: bold !important;
     display: inline-block !important;
-    padding: 0.25em 0.5em !important;
+    padding: 0.1em 0.1em !important;
     border-radius: 2px !important;
     margin: 0.25em 0.25em 0 0 !important;
 }
+
+.k-badge-positive {
+    /*background: var(--kcolorscheme-positive-background);*/
+    /*color: var(--kcolorscheme-positive-text);*/
+    border:1px solid var(--kcolorscheme-positive-background) !important;
+}
+.k-badge-negative {
+    /*background: var(--kcolorscheme-negative-background);*/
+    /*color: var(--kcolorscheme-negative-text);*/
+    border:1px solid var(--kcolorscheme-negative-background) !important;
+}
+.k-badge-muted {
+    /*background: var(--kcolorscheme-gray-light);*/
+    color: var(--kcolorscheme-text-disabled);
+    border:1px solid var(--kcolorscheme-gray-light) !important;
+}
+
+.k-mail-header .k-auth {
+    flex-wrap: wrap;
+}
+
+.k-mail-header .k-badge-split {
+    display: inline-flex !important;
+    max-width: 100%;
+    padding: 0 !important;
+}
+
+.k-badge-split > span {
+    padding: 0.25em 0.5em;
+}
+
+.k-badge-label {
+    background: var(--kcolorscheme-gray-light);
+    color: var(--kcolorscheme-background);
+}
+.k-badge-positive > .k-badge-label {
+    /*background: var(--kcolorscheme-positive-text);*/
+    /*color: var(--kcolorscheme-positive-background);*/
+    background: var(--kcolorscheme-positive-background);
+    color: var(--kcolorscheme-positive-text);
+}
+.k-badge-positive > .k-badge-value {
+    /*background: var(--kcolorscheme-positive-text);*/
+    /*color: var(--kcolorscheme-positive-background);*/
+    color: var(--kcolorscheme-positive-text);
+}
+
+.k-badge-negative > .k-badge-label {
+    /*background: var(--kcolorscheme-negative-text);*/
+    /*color: var(--kcolorscheme-negative-background);*/
+    background: var(--kcolorscheme-negative-background);
+    color: var(--kcolorscheme-negative-text);
+
+}
+.k-badge-negative > .k-badge-value {
+    /*background: var(--kcolorscheme-positive-text);*/
+    /*color: var(--kcolorscheme-positive-background);*/
+    color: var(--kcolorscheme-negative-text);
+}
+.k-badge-value {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    /*color: var(--kcolorscheme-text-disabled);*/
+    /*border: 1px solid var(--kcolorscheme-gray-light) !important;*/
+    /*border-left: 1px solid var(--kcolorscheme-gray-light) !important;*/
+}
+
+/* header.i is the fallback for DKIM results without header.d, so its rule comes first. */
+.k-signed-dkim[dkim="pass"][header\.i]::after {
+    content: attr(data-signed) " " attr(header\.i);
+}
+.k-signed-dkim[dkim="pass"][header\.d]::after {
+    content: attr(data-signed) " " attr(header\.d);
+}
+.k-signed-spf[spf="pass"][smtp\.mailfrom]::after {
+    content: attr(data-signed) " " attr(smtp\.mailfrom);
+}
+.k-signed-dmarc[dmarc="pass"][header\.from]::after {
+    content: attr(data-signed) " " attr(header\.from);
+}
+/* A quoted value may contain spaces and so smuggle in "header.d=..." tokens: name no domain then. */
+.k-auth[title*='"'] .k-signed::after {
+    content: none;
+}
+/* A domain holds no "@" or "=": such a value is sender text (e.g. from an SPF comment) or two tokens glued by cut. */
+.k-auth .k-signed-dkim[header\.d*="@"]::after,
+.k-auth .k-signed-dkim[header\.d*="="]::after,
+.k-auth .k-signed-dkim:not([header\.d])[header\.i]:not([header\.i^="@"])::after,
+.k-auth .k-signed-dkim:not([header\.d])[header\.i*="="]::after,
+.k-auth .k-signed-dmarc[header\.from*="@"]::after,
+.k-auth .k-signed-dmarc[header\.from*="="]::after,
+/* With a second, non-passing DKIM result header.d may belong to that one. */
+.k-auth[title*="dkim=neutral"] .k-signed-dkim::after,
+.k-auth[title*="dkim=permerror"] .k-signed-dkim::after,
+.k-auth[title*="dkim=temperror"] .k-signed-dkim::after,
+.k-auth[title*="dkim=policy"] .k-signed-dkim::after,
+.k-auth[title*="dkim=none"] .k-signed-dkim::after {
+    content: none;
+}
+
+/*.k-auth > span {*/
+    /*text-decoration: none !important;*/
+    /*font-weight: bold !important;*/
+    /*display: inline-block !important;*/
+    /*padding: 0.25em 0.5em !important;*/
+    /*border-radius: 2px !important;*/
+    /*margin: 0.25em 0.25em 0 0 !important;*/
+/*}*/
 
 .k-mail-header .k-auth-pass {
     background: var(--kcolorscheme-positive-background);
@@ -387,34 +495,34 @@ table.signErr {
     content: '\f071' !important;
 }
 .k-mail-header .k-spam {
-    text-decoration: none !important;
-    font-weight: bold !important;
-    display: inline-block !important;
-    padding: 0.25em 0.5em !important;
-    border-radius: 2px !important;
-    margin: 0.25em 0.25em 0 0 !important;
-    background: var(--kcolorscheme-negative-background) !important;
-    color: var(--kcolorscheme-negative-text) !important;
-    border:1px solid var(--kcolorscheme-negative-text) !important;
+    /*text-decoration: none !important;*/
+    /*font-weight: bold !important;*/
+    /*display: inline-block !important;*/
+    /*padding: 0.25em 0.5em !important;*/
+    /*border-radius: 2px !important;*/
+    /*margin: 0.25em 0.25em 0 0 !important;*/
+    /*background: var(--kcolorscheme-negative-background) !important;*/
+    /*color: var(--kcolorscheme-negative-text) !important;*/
+    /*border:1px solid var(--kcolorscheme-negative-text) !important;*/
 }
 
 .k-mail-header .k-virus {
-    text-decoration: none !important;
-    font-weight: bold !important;
-    display: inline-block !important;
-    padding: 0.25em 0.5em !important;
-    border-radius: 2px !important;
-    margin: 0.25em 0.25em 0 0 !important;
+    /*text-decoration: none !important;*/
+    /*font-weight: bold !important;*/
+    /*display: inline-block !important;*/
+    /*padding: 0.25em 0.5em !important;*/
+    /*border-radius: 2px !important;*/
+    /*margin: 0.25em 0.25em 0 0 !important;*/
 }
 
-.k-mail-header .k-virus.k-virus-passed {
-    background: var(--kcolorscheme-positive-background) !important;
-    color: var(--kcolorscheme-positive-text) !important;
-    border:1px solid var(--kcolorscheme-positive-text) !important;
-}
+/*.k-mail-header .k-virus.k-virus-passed {*/
+/*    background: var(--kcolorscheme-positive-background) !important;*/
+/*    color: var(--kcolorscheme-positive-text) !important;*/
+/*    border:1px solid var(--kcolorscheme-positive-text) !important;*/
+/*}*/
 
-.k-mail-header .k-virus.k-virus-failed {
-    background: var(--kcolorscheme-negative-background) !important;
-    color: var(--kcolorscheme-negative-text) !important;
-    border:1px solid var(--kcolorscheme-negative-text) !important;
-}
+/*.k-mail-header .k-virus.k-virus-failed {*/
+/*    background: var(--kcolorscheme-negative-background) !important;*/
+/*    color: var(--kcolorscheme-negative-text) !important;*/
+/*    border:1px solid var(--kcolorscheme-negative-text) !important;*/
+/*}*/

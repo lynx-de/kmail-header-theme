@@ -7,6 +7,8 @@
 		<div class="d-flex flex-column p-2">
 			<div class="subject"><span class="style-subject">{{ header.subject|safe }}</span></div>
 		</div>
+		{# Themes cannot ship a translation catalog, so KMail's own translated "From:" label tells the language. #}
+		{% if "Von:" in header.fromi18n %}{% include "i18n/de.html" %}{% else %}{% include "i18n/en.html" %}{% endif %}
 		<div class="d-flex mt-4 flex-row">
 			<div class="photo p-4">
 				<div class="photo-wrapper d-flex align-items-center justify-content-center">
@@ -67,8 +69,6 @@
 			</div>
 		</div>
 		{% endif %}
-		{# Themes cannot ship a translation catalog, so KMail's own translated "From:" label tells the language. #}
-		{% if "Von:" in header.fromi18n %}{% include "i18n/de.html" %}{% else %}{% include "i18n/en.html" %}{% endif %}
 	</div>
 
 

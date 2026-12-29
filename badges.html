@@ -1,39 +1,40 @@
 <div class="d-flex flex-row mt-2 pl-2 k-auth" title="{{ header.AuthenticationResults }}">
 {% if header.AuthenticationResults %}
+	{# No template filter can split the header, so the HTML parser does: every "key=value" token becomes an attribute for style.css. Keep autoescaping on and own attributes first. #}
 	{% if " spf=fail" in header.AuthenticationResults %}
-	<span class="k-auth-fail">SPF: <span class="icon icon-failed" role="img" aria-label="{{ failed }}"></span></span>
+	<span class="k-badge k-badge-split k-badge-negative"><span class="k-badge-label"><span class="icon icon-failed" aria-hidden="true"></span> SPF</span><span class="k-badge-value">{{ failed }}</span></span>
 	{% elif " spf=softfail" in header.AuthenticationResults %}
-	<span class="k-auth-fail">SPF: <span class="icon icon-failed" role="img" aria-label="{{ failed }}"></span></span>
+	<span class="k-badge k-badge-split k-badge-negative"><span class="k-badge-label"><span class="icon icon-failed" aria-hidden="true"></span> SPF</span><span class="k-badge-value">{{ failed }}</span></span>
 	{% elif " spf=pass" in header.AuthenticationResults %}
-	<span class="k-auth-pass">SPF: <span class="icon icon-passed" role="img" aria-label="{{ passed }}"></span></span>
+	<span class="k-badge k-badge-split k-badge-positive"><span class="k-badge-label"><span class="icon icon-passed" role="img" aria-label="{{ passed }}"></span> SPF</span><span class="k-badge-value"> <span class="k-signed k-signed-spf" style="" data-signed="{{ signedby }}" {{ header.AuthenticationResults|cut:";" }}></span></span></span>
 	{% elif " spf=" in header.AuthenticationResults %}
-	<span class="k-muted">SPF: <span class="icon icon-unknown" role="img" aria-label="{{ unknown }}"></span></span>
+	<span class="k-badge k-badge-split k-badge-muted"><span class="k-badge-label"><span class="icon icon-unknown" aria-hidden="true"></span> SPF</span><span class="k-badge-value">{% if " spf=skipped" in header.AuthenticationResults %}{{ skipped }}{% else %}{{ unknown }}{% endif %}</span></span>
 	{% endif %}
 	{% if " dkim=fail" in header.AuthenticationResults %}
-	<span class="k-auth-fail">DKIM: <span class="icon icon-failed" role="img" aria-label="{{ failed }}"></span></span>
+	<span class="k-badge k-badge-split k-badge-negative"><span class="k-badge-label"><span class="icon icon-failed" aria-hidden="true"></span> DKIM</span><span class="k-badge-value">{{ failed }}</span></span>
 	{% elif " dkim=pass" in header.AuthenticationResults %}
-	<span class="k-auth-pass">DKIM: <span class="icon icon-passed" role="img" aria-label="{{ passed }}"></span></span>
+	<span class="k-badge k-badge-split k-badge-positive"><span class="k-badge-label"><span class="icon icon-passed" role="img" aria-label="{{ passed }}"></span> DKIM</span><span class="k-badge-value"> <span class="k-signed k-signed-dkim" style="" data-signed="{{ signedby }}" {{ header.AuthenticationResults|cut:";" }}></span></span></span>
 	{% elif " dkim=" in header.AuthenticationResults %}
-	<span class="k-muted">DKIM: <span class="icon icon-unknown" role="img" aria-label="{{ unknown }}"></span></span>
+	<span class="k-badge k-badge-split k-badge-muted"><span class="k-badge-label"><span class="icon icon-unknown" aria-hidden="true"></span> DKIM</span><span class="k-badge-value">{% if " dkim=skipped" in header.AuthenticationResults %}{{ skipped }}{% else %}{{ unknown }}{% endif %}</span></span>
 	{% endif %}
 	{% if " dmarc=fail" in header.AuthenticationResults %}
-	<span class="k-auth-fail">DMARC: <span class="icon icon-failed" role="img" aria-label="{{ failed }}"></span></span>
+	<span class="k-badge k-badge-split k-badge-negative"><span class="k-badge-label"><span class="icon icon-failed" aria-hidden="true"></span> DMARC</span><span class="k-badge-value">{{ failed }}</span></span>
 	{% elif " dmarc=pass" in header.AuthenticationResults %}
-	<span class="k-auth-pass">DMARC: <span class="icon icon-passed" role="img" aria-label="{{ passed }}"></span></span>
+	<span class="k-badge k-badge-split k-badge-positive"><span class="k-badge-label"><span class="icon icon-passed" role="img" aria-label="{{ passed }}"></span> DMARC</span><span class="k-badge-value"> <span class="k-signed k-signed-dmarc" style="" data-signed="{{ signedby }}" {{ header.AuthenticationResults|cut:";" }}></span></span></span>
 	{% elif " dmarc=" in header.AuthenticationResults %}
-	<span class="k-muted">DMARC: <span class="icon icon-unknown" role="img" aria-label="{{ unknown }}"></span></span>
+	<span class="k-badge k-badge-split k-badge-muted"><span class="k-badge-label"><span class="icon icon-unknown" aria-hidden="true"></span> DMARC</span><span class="k-badge-value">{% if " dmarc=skipped" in header.AuthenticationResults %}{{ skipped }}{% else %}{{ unknown }}{% endif %}</span></span>
 	{% endif %}
 {% endif %}
 {% if header.XSpamFlag %}
 	{% if "YES" in header.XSpamFlag or "Yes" in header.XSpamFlag or "yes" in header.XSpamFlag %}
-		<div class="ml-2 k-spam"><span class="icon icon-warning" aria-hidden="true"> </span>SPAM</div>
+		<div class="k-badge ml-2 k-badge-negative"><span class="icon icon-warning" aria-hidden="true"> </span>SPAM</div>
 	{% endif %}
 {% endif %}
 {% if "Infected" in header.XVirusStatus or "infected" in header.XVirusStatus or "nclean" in header.XVirusStatus or "Yes" in header.XVirusStatus or "Infected" in header.XVirusScanned or "infected" in header.XVirusScanned %}
-	<div class="ml-2 k-virus k-virus-failed">{{ virusscan }} <span class="icon icon-warning" role="img" aria-label="{{ infected }}"></span></div>
+	<div class="k-badge ml-2 k-badge-negative">{{ virusscan }} <span class="icon icon-warning" role="img" aria-label="{{ infected }}"></span></div>
 {% elif "Clean" in header.XVirusStatus or "clean" in header.XVirusStatus or "Clear (" in header.XVirusScanned %}
-	<div class="ml-2 k-virus k-virus-passed">{{ virusscan }} <span class="icon icon-passed" role="img" aria-label="{{ passed }}"></span></div>
+	<div class="k-badge ml-2 k-badge-positive">{{ virusscan }} <span class="icon icon-passed" role="img" aria-label="{{ passed }}"></span></div>
 {% else %}
-	<div class="ml-2 k-virus k-muted">{{ virusscan }} <span class="icon icon-unknown" role="img" aria-label="{{ unknown }}"></span></div>
+	<div class="k-badge ml-2 k-virus k-muted">{{ virusscan }} <span class="icon icon-unknown" role="img" aria-label="{{ unknown }}"></span></div>
 {% endif %}
 </div>
