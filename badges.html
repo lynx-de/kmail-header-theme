@@ -27,7 +27,7 @@
 {% endif %}
 {% if header.XSpamFlag %}
 	{% if "YES" in header.XSpamFlag or "Yes" in header.XSpamFlag or "yes" in header.XSpamFlag %}
-		<div class="k-badge ml-2 k-badge-negative"><span class="icon icon-warning" aria-hidden="true"> </span>SPAM</div>
+		<span class="k-badge k-badge-split ml-2 k-badge-negative"><span class="k-badge-label"><span class="icon icon-warning" aria-hidden="true"></span> Spam</span><span class="k-badge-value">{% if header.XSpamScore %}{{ score }} {{ header.XSpamScore|cut:"+"|cut:"("|cut:")" }}{% else %}{{ detected }}{% endif %}</span></span>
 	{% endif %}
 {% endif %}
 {% if "Infected" in header.XVirusStatus or "infected" in header.XVirusStatus or "nclean" in header.XVirusStatus or "Yes" in header.XVirusStatus or "Infected" in header.XVirusScanned or "infected" in header.XVirusScanned %}

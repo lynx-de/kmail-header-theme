@@ -109,17 +109,17 @@ a {
 .k-badge-positive {
     /*background: var(--kcolorscheme-positive-background);*/
     /*color: var(--kcolorscheme-positive-text);*/
-    border:1px solid var(--kcolorscheme-positive-background) !important;
+    border:1px solid var(--kcolorscheme-positive-text) !important;
 }
 .k-badge-negative {
     /*background: var(--kcolorscheme-negative-background);*/
     /*color: var(--kcolorscheme-negative-text);*/
-    border:1px solid var(--kcolorscheme-negative-background) !important;
+    border:1px solid var(--kcolorscheme-negative-text) !important;
 }
 .k-badge-muted {
     /*background: var(--kcolorscheme-gray-light);*/
     color: var(--kcolorscheme-text-disabled);
-    border:1px solid var(--kcolorscheme-gray-light) !important;
+    border:1px solid var(--kcolorscheme-text-disabled) !important;
 }
 
 .k-mail-header .k-auth {
@@ -137,12 +137,10 @@ a {
 }
 
 .k-badge-label {
-    background: var(--kcolorscheme-gray-light);
+    background: var(--kcolorscheme-text-disabled);
     color: var(--kcolorscheme-background);
 }
 .k-badge-positive > .k-badge-label {
-    /*background: var(--kcolorscheme-positive-text);*/
-    /*color: var(--kcolorscheme-positive-background);*/
     background: var(--kcolorscheme-positive-background);
     color: var(--kcolorscheme-positive-text);
 }
@@ -153,11 +151,8 @@ a {
 }
 
 .k-badge-negative > .k-badge-label {
-    /*background: var(--kcolorscheme-negative-text);*/
-    /*color: var(--kcolorscheme-negative-background);*/
     background: var(--kcolorscheme-negative-background);
     color: var(--kcolorscheme-negative-text);
-
 }
 .k-badge-negative > .k-badge-value {
     /*background: var(--kcolorscheme-positive-text);*/
@@ -295,8 +290,10 @@ body > div:first-child:not(#k-main) {
 }
 body > div:first-child:not(#k-main):before {
     position: absolute;
-    left: 1em;;
-    top: calc(50% - 1em);
+    left: 0.5em;
+    top: 50%;
+    transform: translateY(-50%);
+    line-height: 1;
     content: '\f071';
     font-family: var(--fa-family-classic);
     font-size: 2em;
@@ -390,8 +387,10 @@ table.signErr {
 
 #kmailContent table.signOkKeyOk tr.signOkKeyOkH:first-child > td:before {
     position: absolute;
-    left: 1em;;
-    top: calc(50% - 1em);
+    left: 0.5em;
+    top: 50%;
+    transform: translateY(-50%);
+    line-height: 1;
     content: '\f4fc';
     font-family: var(--fa-family-classic);
     font-size: 2em;
@@ -416,8 +415,10 @@ table.signErr {
 
 #kmailContent table.signErr tr.signErrH:first-child > td:before {
     position: absolute;
-    left: 1em;;
-    top: calc(50% - 1em);
+    left: 0.5em;
+    top: 50%;
+    transform: translateY(-50%);
+    line-height: 1;
     content: '\f235';
     font-family: var(--fa-family-classic);
     font-size: 2em;
@@ -442,8 +443,10 @@ table.signErr {
 
 #kmailContent table.encr tr.encrH:first-child > td:before {
     position: absolute;
-    left: 1em;;
-    top: calc(50% - 1em);
+    left: 0.5em;
+    top: 50%;
+    transform: translateY(-50%);
+    line-height: 1;
     content: '\f09c';
     font-family: var(--fa-family-classic);
     font-size: 2em;
